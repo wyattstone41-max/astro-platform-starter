@@ -2,13 +2,13 @@
 
 @theme {
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --color-primary: #f67280;
-    --color-primary-content: #101828;
-    --color-complementary: #355c7d;
+    --color-primary: #38bdf8;
+    --color-primary-content: #020617;
+    --color-complementary: #0b1120;
     --background-image-noise: linear-gradient(
-            to bottom,
-            color-mix(in oklab, var(--color-gray-950) 0%, transparent),
-            color-mix(in oklab, var(--color-gray-950) 100%, transparent)
+            150deg,
+            rgba(15, 23, 42, 0.95),
+            rgba(8, 47, 73, 0.85)
         ),
         url('/images/noise.png');
 }
@@ -33,6 +33,14 @@
     :not(pre) > code {
         @apply px-1 py-0.5 font-mono rounded bg-gray-900 text-primary;
         font-size: 0.9em;
+    }
+
+    section {
+        @apply py-16 border-t border-white/5 last:border-b;
+    }
+
+    section:first-of-type {
+        @apply border-t-0;
     }
 }
 
@@ -74,5 +82,31 @@
         --btn-font-size: 1.125rem;
         --btn-px: 1.5rem;
         --btn-py: 1.125rem;
+    }
+
+    .bg-noise {
+        background-image: var(--background-image-noise);
+        background-size: cover;
+        background-attachment: fixed;
+    }
+
+    .section-heading {
+        @apply flex flex-col gap-3 mb-10;
+    }
+
+    .section-heading h2 {
+        @apply text-3xl font-semibold sm:text-4xl;
+    }
+
+    .section-heading p {
+        @apply text-base text-white/70 sm:text-lg;
+    }
+
+    .card-grid {
+        @apply grid gap-6 sm:grid-cols-2 xl:grid-cols-3;
+    }
+
+    .card {
+        @apply h-full rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur transition hover:border-primary/60 hover:bg-white/10;
     }
 }

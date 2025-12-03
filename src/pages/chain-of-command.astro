@@ -1,0 +1,234 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const chain = [
+    {
+        level: 'Founder',
+        name: 'Aria "Dusk" Monroe',
+        callSign: 'Command 00',
+        focus: [
+            'Sets long-term direction for Nightfall City Roleplay and Sonora CAD integration',
+            'Approves major policy shifts and partnership deals',
+            'Chairs the quarterly command summit'
+        ],
+        contact: 'founder@nightfallcityrp.com'
+    },
+    {
+        level: 'Co-Founder',
+        name: 'Micah "Atlas" Reed',
+        callSign: 'Command 01',
+        focus: [
+            'Owns budget planning, server infrastructure, and hiring for executive roles',
+            'Steps in as acting commander when founder is offline',
+            'Signs off on emergency operations plans'
+        ],
+        contact: 'micah.reed@nightfallcityrp.com'
+    },
+    {
+        level: 'Director of Operations',
+        name: 'Sloane "Ghost" Carter',
+        callSign: 'Ops 02',
+        focus: [
+            'Translates command directives into weekly staffing targets',
+            'Coordinates interdepartmental drills and cross-agency events',
+            'Maintains the city-wide incident escalation matrix'
+        ],
+        contact: 'operations@nightfallcityrp.com'
+    },
+    {
+        level: 'Sonora CAD Chief',
+        name: 'Ezra "Circuit" Han',
+        callSign: 'CAD 11',
+        focus: [
+            'Owns CAD configuration, uptime, and feature rollout cadence',
+            'Runs weekly quality reviews with communications supervisors',
+            'Approves dispatcher promotions and certification renewals'
+        ],
+        contact: 'cadchief@nightfallcityrp.com'
+    },
+    {
+        level: 'Communications Captain',
+        name: 'Leila "Beacon" Silva',
+        callSign: 'CAD 21',
+        focus: [
+            'Schedules dispatch coverage and assigns mentors to new cadets',
+            'Signs off on curriculum updates for training week modules',
+            'Escalates operational blockers to the Ops team'
+        ],
+        contact: 'comms.captain@nightfallcityrp.com'
+    },
+    {
+        level: 'Administration Manager',
+        name: 'Devon "Pulse" James',
+        callSign: 'Admin 30',
+        focus: [
+            'Reviews staff documentation, SOP updates, and appeal outcomes',
+            'Runs quarterly audits on moderation actions across Sonora CAD',
+            'Handles liaising with external partners and service providers'
+        ],
+        contact: 'admin@nightfallcityrp.com'
+    },
+    {
+        level: 'Senior Moderator',
+        name: 'Riley "Aegis" Harper',
+        callSign: 'Mod 41',
+        focus: [
+            'Supervises live patrol moderation and complex case escalations',
+            'Mentors moderators on policy interpretation and report writing',
+            'Acts as the first point of contact for appeals requiring review'
+        ],
+        contact: 'senior.mod@nightfallcityrp.com'
+    },
+    {
+        level: 'Moderator',
+        name: 'Peyton "Relay" Brooks',
+        callSign: 'Mod 52',
+        focus: [
+            'Monitors tickets, in-game reports, and Discord moderation cues',
+            'Facilitates mediation sessions between departments and players',
+            'Documents infractions inside the Sonora CAD moderation ledger'
+        ],
+        contact: 'moderation@nightfallcityrp.com'
+    },
+    {
+        level: 'Trial Moderator',
+        name: 'Morgan "Slate" Ortiz',
+        callSign: 'Mod 61',
+        focus: [
+            'Learns investigation procedures under senior mentorship',
+            'Assists with log keeping and dispatch support tasks',
+            'Completes weekly evaluations tied to graduation benchmarks'
+        ],
+        contact: 'trial.mod@nightfallcityrp.com'
+    }
+];
+
+const escalationStages = [
+    {
+        title: 'Self-Service',
+        description:
+            'Consult the Sonora CAD knowledge base, SOP library, and quick reference cards before paging live command contacts.'
+    },
+    {
+        title: 'Department Lead',
+        description:
+            'Ping the Communications Captain or your department chief for guidance. Provide timestamps, CAD incident numbers, and involved units.'
+    },
+    {
+        title: 'Operations Bridge',
+        description:
+            'If the issue impacts multiple agencies or server stability, escalate to the Director of Operations to coordinate a response.'
+    },
+    {
+        title: 'Executive Command',
+        description:
+            'For policy changes, community-wide alerts, or outages longer than 15 minutes, loop in the Founder and Co-Founder immediately.'
+    }
+];
+
+const onCall = [
+    {
+        title: 'Daily Coverage',
+        items: ['CAD Chief & Communications Captain alternate 12-hour rotations', 'Trial moderators shadow senior staff during prime time']
+    },
+    {
+        title: 'Incident Response Kits',
+        items: ['Pre-built Discord announcements for lockdowns', 'SOP templates for quick briefing updates', 'Fallback radio channels per agency']
+    },
+    {
+        title: 'Support Channels',
+        items: ['#cad-alerts for tooling issues', '#chain-of-command for escalation requests', 'Pager bot triggers inside Sonora CAD']
+    }
+];
+---
+
+<Layout title="Nightfall City RP · Sonora CAD Chain of Command">
+    <section class="pb-10">
+        <p class="mb-4 text-xs font-semibold uppercase tracking-[0.4em] text-primary/80">Command Structure</p>
+        <h1 class="mb-6 text-4xl font-semibold sm:text-5xl">Sonora CAD chain of command, from Founder to Trial Moderator.</h1>
+        <p class="max-w-3xl text-lg text-white/70">
+            Nightfall City Roleplay relies on a disciplined Sonora CAD ladder to keep every patrol synchronized. Use this roster to know who leads
+            each layer of command, how to escalate incidents, and where to get the quickest support 24/7.
+        </p>
+    </section>
+
+    <section id="roster">
+        <div class="section-heading">
+            <h2>Command Roster</h2>
+            <p>Reach the right person the first time. Every rank owns a specific slice of Nightfall City RP operations.</p>
+        </div>
+        <div class="space-y-6">
+            {chain.map((entry, index) => (
+                <article class="card">
+                    <div class="mb-4 flex items-start justify-between gap-4">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-[0.35em] text-primary/80">{entry.level}</p>
+                            <h3 class="text-2xl font-semibold text-white">{entry.name}</h3>
+                        </div>
+                        <span class="flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/40 bg-primary/10 text-lg font-semibold text-primary">
+                            {String(index + 1).padStart(2, '0')}
+                        </span>
+                    </div>
+                    <p class="mb-4 text-sm text-white/60">Callsign: {entry.callSign}</p>
+                    <ul class="mb-4 space-y-2 text-sm text-white/60">
+                        {entry.focus.map((item) => (
+                            <li>{`· ${item}`}</li>
+                        ))}
+                    </ul>
+                    <p class="text-sm text-white/60">
+                        Contact: <a class="text-primary hover:underline" href={`mailto:${entry.contact}`}>{entry.contact}</a>
+                    </p>
+                </article>
+            ))}
+        </div>
+    </section>
+
+    <section id="escalation">
+        <div class="section-heading">
+            <h2>Escalation Checklist</h2>
+            <p>When things get hectic, work this playbook from top to bottom to keep communications sharp and accountable.</p>
+        </div>
+        <ol class="grid gap-6 text-sm text-white/70 sm:grid-cols-2">
+            {escalationStages.map((stage, idx) => (
+                <li class="card">
+                    <span class="mb-3 block text-xs font-semibold uppercase tracking-[0.3em] text-white/50">Phase {idx + 1}</span>
+                    <h3 class="mb-2 text-lg font-semibold text-white">{stage.title}</h3>
+                    <p>{stage.description}</p>
+                </li>
+            ))}
+        </ol>
+    </section>
+
+    <section id="coverage">
+        <div class="section-heading">
+            <h2>On-Call Support</h2>
+            <p>Every patrol block pairs people, tools, and contingency plans so the Sonora CAD desk never sits dark.</p>
+        </div>
+        <div class="card-grid">
+            {onCall.map((block) => (
+                <article class="card">
+                    <h3 class="mb-3 text-lg font-semibold text-white">{block.title}</h3>
+                    <ul class="space-y-2 text-sm text-white/60">
+                        {block.items.map((item) => (
+                            <li>{`· ${item}`}</li>
+                        ))}
+                    </ul>
+                </article>
+            ))}
+        </div>
+    </section>
+
+    <section class="pb-24" id="handbook">
+        <div class="section-heading">
+            <h2>Need to update the ladder?</h2>
+            <p>Submit revisions, promotions, or coverage swaps directly to command so the chain stays accurate for every dispatcher.</p>
+        </div>
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur">
+            <p class="mb-6 text-sm text-white/70">
+                Email <a class="text-primary hover:underline" href="mailto:command@nightfallcityrp.com">command@nightfallcityrp.com</a> with the
+                proposed change, effective date, and supporting documentation. Updates publish to the roster within 24 hours after validation.
+            </p>
+            <a class="btn btn-lg sm:min-w-52" href="https://discord.gg/nightfallcityrp">Open Command Ticket</a>
+        </div>
+    </section>
+</Layout>
