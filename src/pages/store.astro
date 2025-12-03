@@ -1,0 +1,157 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const roleSyncSteps = [
+    {
+        title: 'Purchase Verified',
+        detail: 'Payment clears through the store gateway and pings a Netlify Function that logs the order inside the commerce dashboard.'
+    },
+    {
+        title: 'Discord Handshake',
+        detail:
+            "The Nightfall bot confirms the buyer's Discord ID, assigns the correct role, and drops a receipt with fulfillment details in DM and #commerce-logs."
+    },
+    {
+        title: 'Audit & Support',
+        detail:
+            'Command receives an automatic transcript and weekly summary. Support tickets auto-link to the original order for fast troubleshooting.'
+    }
+];
+---
+
+<Layout title="Nightfall City RP · Supporter Store">
+    <section class="pb-10">
+        <p class="mb-4 text-xs font-semibold uppercase tracking-[0.4em] text-primary/80">Supporter Store</p>
+        <h1 class="mb-6 text-4xl font-semibold sm:text-5xl">Fuel the city. Unlock premium immersion.</h1>
+        <p class="max-w-3xl text-lg text-white/70">
+            Every purchase directly finances server hardware, developer sprints, and staff training stipends. The moment checkout completes, matching Discord
+            roles sync to the buyer so perks activate instantly.
+        </p>
+    </section>
+
+    <section id="role-sync">
+        <div class="section-heading">
+            <h2>How Discord roles sync automatically</h2>
+            <p>The store is wired into Netlify Functions and the Nightfall bot so players receive their perks without staff intervention.</p>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-3">
+            {roleSyncSteps.map((step) => (
+                <article class="card">
+                    <h3 class="mb-3 text-lg font-semibold text-white">{step.title}</h3>
+                    <p class="text-sm text-white/70">{step.detail}</p>
+                </article>
+            ))}
+        </div>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <h2>Featured Packages</h2>
+            <p>Instant delivery unless otherwise noted. All digital goods are vetted to keep gameplay balanced and fair.</p>
+        </div>
+        <div class="card-grid">
+            <article id="responder-essentials" class="card">
+                <span class="mb-3 inline-flex items-center rounded-full border border-primary/50 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">Starter</span>
+                <h3 class="mb-2 text-xl font-semibold text-white">Responder Essentials · $9</h3>
+                <ul class="mb-4 space-y-2 text-sm text-white/60">
+                    <li>· Personalized dispatch desk plate</li>
+                    <li>· Priority review for CAD or staff applications</li>
+                    <li>· Exclusive radio UI skins</li>
+                </ul>
+                <a class="btn btn-lg w-full" href="https://store.nightfallcityrp.com/responder-essentials">Purchase</a>
+            </article>
+            <article id="operations-bundle" class="card">
+                <span class="mb-3 inline-flex items-center rounded-full border border-primary/50 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">Popular</span>
+                <h3 class="mb-2 text-xl font-semibold text-white">Operations Bundle · $24</h3>
+                <ul class="mb-4 space-y-2 text-sm text-white/60">
+                    <li>· Vehicle livery pack for PD/EMS/FIRE</li>
+                    <li>· CAD avatar set & tactical emote wheel</li>
+                    <li>· Quarterly supporter roundtable with command</li>
+                </ul>
+                <a class="btn btn-lg w-full" href="https://store.nightfallcityrp.com/operations-bundle">Purchase</a>
+            </article>
+            <article id="executive-patron" class="card">
+                <span class="mb-3 inline-flex items-center rounded-full border border-primary/50 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">Limited</span>
+                <h3 class="mb-2 text-xl font-semibold text-white">Executive Patron · $55</h3>
+                <ul class="mb-4 space-y-2 text-sm text-white/60">
+                    <li>· Custom penthouse or office interior</li>
+                    <li>· Cinematic intro for your department</li>
+                    <li>· Lifetime supporter badge + Discord flair</li>
+                </ul>
+                <a class="btn btn-lg w-full" href="https://store.nightfallcityrp.com/executive-patron">Purchase</a>
+            </article>
+        </div>
+    </section>
+
+    <section id="consulting">
+        <div class="section-heading">
+            <h2>Need something custom?</h2>
+            <p>Partner with the operations team for in-depth campaign support, from Tebex migrations to in-character merch drops.</p>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-2">
+            <article class="card">
+                <h3 class="mb-3 text-lg font-semibold text-white">Department Launch Kit</h3>
+                <p class="mb-4 text-sm text-white/70">
+                    Ideal for new factions or businesses. Includes branding consult, announcement package, and promotional scene planning.
+                </p>
+                <p class="text-sm text-white/60">Starts at $120 · Delivery within 10 business days.</p>
+            </article>
+            <article class="card">
+                <h3 class="mb-3 text-lg font-semibold text-white">Live Event Production</h3>
+                <p class="mb-4 text-sm text-white/70">
+                    End-to-end support for large-scale events with custom scripting, livestream overlays, and marketing assets.
+                </p>
+                <p class="text-sm text-white/60">Starts at $220 · Booking requires 3 weeks notice.</p>
+            </article>
+        </div>
+        <div class="mt-10 rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur">
+            <h3 class="mb-4 text-2xl font-semibold text-white">Tell us what you need</h3>
+            <p class="mb-6 text-sm text-white/70">
+                Drop the concept, timeline, and budget range. The commerce desk replies within two business days.
+            </p>
+            <a class="btn btn-lg sm:min-w-52" href="mailto:commerce@nightfallcityrp.com">Email The Commerce Desk</a>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <h2>Why Support Nightfall City?</h2>
+            <p>Your purchase keeps servers optimized, dispatch teams trained, and fresh content drops rolling for the whole city.</p>
+        </div>
+        <div class="card-grid">
+            <article class="card">
+                <h3 class="mb-2 text-lg font-semibold text-white">Zero Pay-To-Win</h3>
+                <p class="text-sm text-white/70">All items are cosmetic or quality-of-life. No competitive advantages are sold.</p>
+            </article>
+            <article class="card">
+                <h3 class="mb-2 text-lg font-semibold text-white">Transparent Funding</h3>
+                <p class="text-sm text-white/70">Monthly finance reports outline exactly how supporter funds are invested back into the community.</p>
+            </article>
+            <article class="card">
+                <h3 class="mb-2 text-lg font-semibold text-white">Secure Delivery</h3>
+                <p class="text-sm text-white/70">Automated fulfillment via Netlify Functions with manual QA on every custom asset.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="pb-24">
+        <div class="section-heading">
+            <h2>FAQs</h2>
+            <p>Common questions about fulfillment, refunds, and integration. For more, ping the commerce team in Discord.</p>
+        </div>
+        <div class="space-y-6">
+            <article class="card">
+                <h3 class="mb-2 text-lg font-semibold text-white">How are digital assets delivered?</h3>
+                <p class="text-sm text-white/70">Links arrive via the email tied to your purchase and in a secure Discord ticket for verification.</p>
+            </article>
+            <article class="card">
+                <h3 class="mb-2 text-lg font-semibold text-white">Can I refund a supporter pack?</h3>
+                <p class="text-sm text-white/70">Yes within 7 days if assets weren't accessed. Limited packs are refunded as Nightfall store credit.</p>
+            </article>
+            <article class="card">
+                <h3 class="mb-2 text-lg font-semibold text-white">Do perks expire?</h3>
+                <p class="text-sm text-white/70">Permanent unless noted. Seasonal cosmetics provide replacement options each new season.</p>
+            </article>
+        </div>
+    </section>
+</Layout>

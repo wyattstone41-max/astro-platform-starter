@@ -1,0 +1,203 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const departments = [
+    {
+        name: 'Los Santos Police Department (LSPD)',
+        tagline: 'Urban patrol dominance and investigative precision.',
+        description:
+            'Lead crime suppression in the heart of Nightfall City. Expect dense call traffic, multi-agency coordination, and fast-paced tactical work.',
+        expectations: [
+            'Minimum 18 hours of patrol history in the last 30 days',
+            'Intermediate firearms and pursuit certification',
+            'Weekly case file submission for command review'
+        ],
+        applyLink: 'https://forms.nightfallcityrp.com/lspd',
+        callSign: 'L-Command'
+    },
+    {
+        name: "Blaine County Sheriff's Office (BCSO)",
+        tagline: 'Rural resilience with community-first policing.',
+        description:
+            'Protect the outskirts and wildlands. Deputies juggle wildlife incidents, traffic enforcement, and backup for city agencies when things spill north.',
+        expectations: [
+            'Staged vehicle experience on dirt and off-road terrain',
+            'Proven de-escalation track record',
+            'Ability to respond on-call for high-risk warrants'
+        ],
+        applyLink: 'https://forms.nightfallcityrp.com/bcso',
+        callSign: 'B-Command'
+    },
+    {
+        name: 'San Andreas State Troopers (SAST)',
+        tagline: 'Statewide coverage with elite pursuit teams.',
+        description:
+            'Deploy across freeways and interstates in rapid-response units. SAST troopers handle high-speed interdiction and support major incident command.',
+        expectations: [
+            'Advanced pursuit driver qualification',
+            'Cross-training with Air Support or Marine when available',
+            'Monthly contribution to statewide intelligence briefings'
+        ],
+        applyLink: 'https://forms.nightfallcityrp.com/sast',
+        callSign: 'S-Command'
+    },
+    {
+        name: 'Fire & EMS',
+        tagline: 'Life-saving response and technical rescue.',
+        description:
+            'Operate out of integrated firehouses covering rescue, medical, and hazmat. Teams rely on Sonora CAD to mobilize specialized units in seconds.',
+        expectations: [
+            'National Registry EMT-B or equivalent RP credential',
+            'Completion of Nightfall trauma assessment practical',
+            'Participation in monthly multi-alarm drills'
+        ],
+        applyLink: 'https://forms.nightfallcityrp.com/fire-ems',
+        callSign: 'Rescue-Command'
+    },
+    {
+        name: 'Sonora CAD Dispatch',
+        tagline: 'Own the airwaves that keep Nightfall City balanced.',
+        description:
+            'Staff the communications floor with laser focus. Dispatchers synchronize LEO, Fire, EMS, and civilian calls while enforcing escalation policy.',
+        expectations: [
+            'Familiarity with Sonora CAD interface and 10-code matrix',
+            'Two recorded mock call run-throughs submitted with application',
+            'Ability to staff two 3-hour shifts per week'
+        ],
+        applyLink: 'https://forms.nightfallcityrp.com/dispatch',
+        callSign: 'CAD-Command'
+    }
+];
+
+const checkpoints = [
+    {
+        title: 'Initial Screening',
+        details:
+            'Submit the department form with required documentation and certifications. Expect an automated acknowledgement instantly.'
+    },
+    {
+        title: 'Panel Interview',
+        details:
+            'Meet with department command and the Sonora CAD representative. Scenario prompts look for decision-making under pressure.'
+    },
+    {
+        title: 'Field Evaluation',
+        details:
+            'Complete a supervised patrol, dispatch shift, or live incident response. Evaluators log performance inside the command tracker.'
+    },
+    {
+        title: 'Probation & Mentorship',
+        details:
+            'Receive a 30-day development plan with mentor assignments, KPI targets, and graduation requirements.'
+    }
+];
+
+const requirements = [
+    {
+        label: 'Core Docs',
+        items: ['Government-issued ID or RP equivalent', 'Nightfall City clean record confirmation', 'Latest training certificates']
+    },
+    {
+        label: 'Submission Format',
+        items: [
+            'Combine files into a single PDF or ZIP under 25 MB',
+            'Use the naming format "Department_YourName_Date"',
+            'Video evidence hosted via unlisted link with access granted to command'
+        ]
+    },
+    {
+        label: 'Timeline',
+        items: ['Applications reviewed every Tuesday and Friday', 'Status updates pushed to Discord within 72 hours', 'Probation start scheduled within 7 days of acceptance']
+    }
+];
+---
+
+<Layout title="Nightfall City RP · Department Applications">
+    <section class="pb-10">
+        <p class="mb-4 text-xs font-semibold uppercase tracking-[0.4em] text-primary/80">Join A Department</p>
+        <h1 class="mb-6 text-4xl font-semibold sm:text-5xl">Applications for LSPD, BCSO, SAST, Fire & EMS, and Sonora CAD Dispatch.</h1>
+        <p class="max-w-3xl text-lg text-white/70">
+            Pick your path inside Nightfall City Roleplay. Every department uses a unified Sonora CAD pipeline so command can verify certifications,
+            schedule interviews, and deliver decisions fast.
+        </p>
+    </section>
+
+    <section id="departments">
+        <div class="section-heading">
+            <h2>Department Forms</h2>
+            <p>Each form drops straight into the command triage queue. Include every requested document to avoid delays.</p>
+        </div>
+        <div class="space-y-6">
+            {departments.map((dept) => (
+                <article class="card">
+                    <div class="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-[0.35em] text-primary/80">{dept.callSign}</p>
+                            <h3 class="text-2xl font-semibold text-white">{dept.name}</h3>
+                        </div>
+                        <span class="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.3em] text-primary">
+                            {dept.tagline}
+                        </span>
+                    </div>
+                    <p class="mb-4 text-sm text-white/70">{dept.description}</p>
+                    <ul class="mb-6 space-y-2 text-sm text-white/60">
+                        {dept.expectations.map((item) => (
+                            <li>{`· ${item}`}</li>
+                        ))}
+                    </ul>
+                    <a class="btn btn-lg sm:min-w-52" href={dept.applyLink}>Open Application</a>
+                </article>
+            ))}
+        </div>
+    </section>
+
+    <section id="pipeline">
+        <div class="section-heading">
+            <h2>Unified Application Pipeline</h2>
+            <p>Command uses the same four checkpoints for every agency so expectations stay transparent.</p>
+        </div>
+        <ol class="grid gap-6 text-sm text-white/70 sm:grid-cols-2">
+            {checkpoints.map((checkpoint, idx) => (
+                <li class="card">
+                    <span class="mb-3 block text-xs font-semibold uppercase tracking-[0.3em] text-white/50">Stage {idx + 1}</span>
+                    <h3 class="mb-2 text-lg font-semibold text-white">{checkpoint.title}</h3>
+                    <p>{checkpoint.details}</p>
+                </li>
+            ))}
+        </ol>
+    </section>
+
+    <section id="requirements">
+        <div class="section-heading">
+            <h2>Submission Checklist</h2>
+            <p>Knock these out before you upload. Incomplete packets bounce back to the applicant queue.</p>
+        </div>
+        <div class="card-grid">
+            {requirements.map((block) => (
+                <article class="card">
+                    <h3 class="mb-3 text-lg font-semibold text-white">{block.label}</h3>
+                    <ul class="space-y-2 text-sm text-white/60">
+                        {block.items.map((item) => (
+                            <li>{`· ${item}`}</li>
+                        ))}
+                    </ul>
+                </article>
+            ))}
+        </div>
+    </section>
+
+    <section class="pb-24" id="support">
+        <div class="section-heading">
+            <h2>Need assistance before you submit?</h2>
+            <p>Dedicated liaisons help you polish documentation, mock interviews, and skills demonstrations.</p>
+        </div>
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur">
+            <p class="mb-6 text-sm text-white/70">
+                Jump into <a class="text-primary hover:underline" href="https://discord.gg/nightfallcityrp">Discord</a> and open a ticket in
+                <code>#application-support</code>. Provide your department of interest, availability, and the documents you want feedback on.
+                Liaisons respond within 24 hours.
+            </p>
+            <a class="btn btn-lg sm:min-w-52" href="mailto:recruitment@nightfallcityrp.com">Email Recruitment Desk</a>
+        </div>
+    </section>
+</Layout>

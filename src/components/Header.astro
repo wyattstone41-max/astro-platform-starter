@@ -3,28 +3,34 @@ import Logo from '../components/Logo.astro';
 
 const navItems = [
     { linkText: 'Home', href: '/' },
-    { linkText: 'Revalidation', href: '/revalidation' },
-    { linkText: 'Image CDN', href: '/image-cdn' },
-    { linkText: 'Edge Function', href: '/edge' },
-    { linkText: 'Blobs', href: '/blobs' }
+    { linkText: 'Chain of Command', href: '/chain-of-command' },
+    { linkText: 'Applications', href: '/applications' },
+    { linkText: 'Store', href: '/store' }
 ];
+
+const discordUrl = 'https://discord.gg/nightfallcityrp';
 ---
 
-<nav class="flex flex-wrap items-center gap-4 pt-6 pb-16 sm:pt-12 sm:pb-24">
-    <a href="/">
-        <Logo />
-    </a>
-    {
-        !!navItems?.length && (
-            <ul class="flex flex-wrap gap-x-4 gap-y-1">
-                {navItems.map((item) => (
-                    <li>
-                        <a href={item.href} class="inline-block px-1.5 py-1 sm:px-3 sm:py-2">
-                            {item.linkText}
-                        </a>
-                    </li>
-                ))}
-            </ul>
-        )
-    }
-</nav>
+<header class="pt-6 pb-14 sm:pt-12 sm:pb-20">
+    <nav class="flex flex-col gap-6 rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-lg sm:flex-row sm:items-center sm:justify-between">
+        <a href="/" class="flex-shrink-0">
+            <Logo />
+        </a>
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-10">
+            {
+                !!navItems?.length && (
+                    <ul class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold uppercase tracking-[0.18em] text-white/70">
+                        {navItems.map((item) => (
+                            <li>
+                                <a href={item.href} class="transition hover:text-white">
+                                    {item.linkText}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                )
+            }
+            <a href={discordUrl} class="btn btn-lg whitespace-nowrap">Join The Discord</a>
+        </div>
+    </nav>
+</header>

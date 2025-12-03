@@ -1,19 +1,280 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
 
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
+const opsStats = [
+    { label: 'Dispatch Alerts Cleared', value: '182' },
+    { label: 'New Applicants This Week', value: '67' },
+    { label: 'Departments In Patrol', value: '5' },
+    { label: 'Supporter Roles Synced', value: '312' }
+];
 
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
+const commandHighlights = [
+    {
+        role: 'Founder · Command 00',
+        name: 'Aria "Dusk" Monroe',
+        summary: [
+            'Sets vision for Nightfall City Roleplay and signs off on cross-agency policy.',
+            'Hosts the weekly command sync where new directives are issued.',
+            'Approves any escalation that impacts multiple departments.'
+        ]
+    },
+    {
+        role: 'Sonora CAD Chief · CAD 11',
+        name: 'Ezra "Circuit" Han',
+        summary: [
+            'Owns CAD configuration, uptime, and dispatcher certification checks.',
+            'Runs quality reviews with Communications Captain after every patrol block.',
+            'Publishes changelog updates straight into the #cad-alerts channel.'
+        ]
+    },
+    {
+        role: 'Trial Moderator · Mod 61',
+        name: 'Morgan "Slate" Ortiz',
+        summary: [
+            'Completes weekly mentorship shifts shadowing senior moderation.',
+            'Maintains the incident ledger and routes minor issues to department leads.',
+            'Graduates once three successful evaluations are signed off by Senior Moderator.'
+        ]
+    }
+];
+
+const departments = [
+    {
+        badge: 'LSPD',
+        name: 'Los Santos Police Department',
+        description:
+            'Urban patrol teams focused on tactical responses, detective work, and coordinated arrest operations inside city limits.',
+        expectations: [
+            'Minimum 18 hours of patrol history in the last 30 days',
+            'Intermediate pursuit and firearms certification',
+            'Weekly case file entry submitted to command'
+        ],
+        href: '/applications#departments'
+    },
+    {
+        badge: 'BCSO',
+        name: "Blaine County Sheriff's Office",
+        description:
+            'Rural guardians covering county roads, waterways, and small towns while reinforcing city units when calls spill over.',
+        expectations: ['Off-road and wildlife response proficiency', 'Documented mediation experience', 'On-call availability for warrant service'],
+        href: '/applications#departments'
+    },
+    {
+        badge: 'SAST',
+        name: 'San Andreas State Troopers',
+        description:
+            'Statewide pursuit specialists handling high-speed interdiction, prisoner transport, and multi-jurisdiction emergencies.',
+        expectations: ['Advanced pursuit driver qualification', 'Cross-training with aviation or marine support', 'Monthly intelligence briefing contribution'],
+        href: '/applications#departments'
+    },
+    {
+        badge: 'Rescue',
+        name: 'Fire & EMS',
+        description:
+            'Integrated firehouses delivering medical response, technical rescue, and hazmat, synced through Sonora CAD dispatch.',
+        expectations: ['Valid EMT-B or equivalent RP credential', 'Completion of Nightfall trauma assessment practical', 'Attendance at multi-alarm drills each month'],
+        href: '/applications#departments'
+    },
+    {
+        badge: 'CAD',
+        name: 'Sonora CAD Dispatch',
+        description:
+            'Communications desk that connects every department, enforces escalation policy, and orchestrates multi-agency incidents.',
+        expectations: ['Two recorded mock call submissions', 'Knowledge of the Nightfall ten-code matrix', 'Two 3-hour shifts per week minimum'],
+        href: '/applications#departments'
+    }
+];
+
+const pipeline = [
+    {
+        stage: 'Stage 1',
+        title: 'Application Upload',
+        body:
+            'Submit the department form with certifications, audio/video evidence, and acknowledgement of current policies. Confirmation lands instantly.'
+    },
+    {
+        stage: 'Stage 2',
+        title: 'Panel Interview',
+        body:
+            'Meet department leadership plus a Sonora CAD representative. Scenario prompts test judgment and policy alignment under pressure.'
+    },
+    {
+        stage: 'Stage 3',
+        title: 'Field Evaluation',
+        body:
+            'Run a supervised patrol, dispatch block, or rescue call. Evaluators log your performance inside the command tracker.'
+    },
+    {
+        stage: 'Stage 4',
+        title: 'Probation & Mentor Pairing',
+        body:
+            'Graduate into a 30-day mentorship plan with defined KPIs, review sessions, and final sign-off requirements.'
+    }
+];
+
+const storeFeatures = [
+    {
+        title: 'Instant Discord Role Sync',
+        details:
+            'Purchases trigger a Netlify Function that confirms payment, assigns the correct Discord role, and posts a receipt in #commerce-logs.'
+    },
+    {
+        title: 'Secure Fulfillment',
+        details:
+            'Each product generates a unique claim code. Members verify through the Nightfall bot, preventing double redemptions.'
+    },
+    {
+        title: 'Command Oversight',
+        details:
+            'Supporter analytics flow back to the Founder and Commerce Desk so incentives stay balanced and policy compliant.'
+    }
+];
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
+<Layout title="Nightfall City RP · Command, Applications & Store">
+    <section class="flex flex-col gap-12 pb-0 sm:flex-row sm:items-end sm:gap-16">
+        <div class="flex-1">
+            <p class="mb-4 text-xs font-semibold uppercase tracking-[0.4em] text-primary/80">Nightfall City Roleplay</p>
+            <h1 class="mb-6 text-4xl font-semibold sm:text-6xl">Command the story. Join the roster. Support the city.</h1>
+            <p class="mb-10 max-w-2xl text-lg text-white/70">
+                Built on Sonora CAD and Nightfall discipline, every tab connects you to the heartbeat of the community—whether you need the chain of
+                command, your department application, or automated supporter perks.
+            </p>
+            <div class="flex flex-col gap-3 sm:flex-row">
+                <a href="/chain-of-command" class="btn btn-lg sm:w-auto sm:min-w-48">View Command Ladder</a>
+                <a href="/applications" class="btn btn-lg bg-white/10 text-white hover:bg-white/20 sm:w-auto sm:min-w-48">Apply To A Department</a>
+                <a href="/store" class="btn btn-lg bg-white/5 text-white hover:bg-white/10 sm:w-auto sm:min-w-48">Supporter Store</a>
+            </div>
+        </div>
+        <div class="flex-1 rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/15 via-white/5 to-transparent p-8 text-sm text-white/70 shadow-[0_0_60px_-30px_rgba(56,189,248,0.7)]">
+            <h2 class="mb-4 text-lg font-semibold text-white">Operations Pulse · This Week</h2>
+            <ul class="space-y-4">
+                {opsStats.map((stat) => (
+                    <li class="flex items-baseline justify-between" key={stat.label}>
+                        <span>{stat.label}</span>
+                        <span class="text-2xl font-semibold text-white">{stat.value}</span>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
+    <section id="command">
+        <div class="section-heading">
+            <h2>Snapshot of the Sonora CAD chain of command</h2>
+            <p>Meet the leadership featured on the dedicated tab. These highlights show how the ladder stays accountable from top to bottom.</p>
+        </div>
+        <div class="card-grid">
+            {commandHighlights.map((entry) => (
+                <article class="card">
+                    <p class="mb-2 text-xs font-semibold uppercase tracking-[0.35em] text-primary/80">{entry.role}</p>
+                    <h3 class="mb-3 text-xl font-semibold text-white">{entry.name}</h3>
+                    <ul class="space-y-2 text-sm text-white/60">
+                        {entry.summary.map((item) => (
+                            <li>{`· ${item}`}</li>
+                        ))}
+                    </ul>
+                    <a class="mt-6 inline-flex text-sm font-semibold text-primary" href="/chain-of-command#roster">Explore full roster</a>
+                </article>
+            ))}
+        </div>
+    </section>
+
+    <section id="departments">
+        <div class="section-heading">
+            <h2>Choose your department</h2>
+            <p>Five paths. One application hub. Each card links to requirements, forms, and mentorship details on the Applications tab.</p>
+        </div>
+        <div class="grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
+            {departments.map((dept) => (
+                <article class="card">
+                    <div class="mb-4 flex items-baseline justify-between gap-3">
+                        <span class="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+                            {dept.badge}
+                        </span>
+                        <span class="text-xs uppercase tracking-[0.3em] text-white/40">Linked via Sonora CAD</span>
+                    </div>
+                    <h3 class="mb-3 text-xl font-semibold text-white">{dept.name}</h3>
+                    <p class="mb-4 text-sm text-white/70">{dept.description}</p>
+                    <ul class="mb-6 space-y-2 text-sm text-white/60">
+                        {dept.expectations.map((item) => (
+                            <li>{`· ${item}`}</li>
+                        ))}
+                    </ul>
+                    <a class="btn btn-lg sm:min-w-44" href={dept.href}>Start application</a>
+                </article>
+            ))}
+        </div>
+    </section>
+
+    <section id="pipeline">
+        <div class="section-heading">
+            <h2>Unified applicant journey</h2>
+            <p>Command keeps the experience identical whether you join LSPD, BCSO, SAST, Fire & EMS, or Dispatch.</p>
+        </div>
+        <ol class="grid gap-6 text-sm text-white/70 sm:grid-cols-2">
+            {pipeline.map((step) => (
+                <li class="card">
+                    <span class="mb-3 block text-xs font-semibold uppercase tracking-[0.3em] text-white/50">{step.stage}</span>
+                    <h3 class="mb-2 text-lg font-semibold text-white">{step.title}</h3>
+                    <p>{step.body}</p>
+                </li>
+            ))}
+        </ol>
+    </section>
+
+    <section id="store">
+        <div class="section-heading">
+            <h2>Automated supporter store</h2>
+            <p>Every checkout syncs straight into Discord so members see their perks without waiting for manual approvals.</p>
+        </div>
+        <div class="card-grid">
+            {storeFeatures.map((feature) => (
+                <article class="card">
+                    <h3 class="mb-3 text-lg font-semibold text-white">{feature.title}</h3>
+                    <p class="text-sm text-white/70">{feature.details}</p>
+                </article>
+            ))}
+        </div>
+        <div class="mt-10 grid gap-6 sm:grid-cols-2">
+            <article class="card">
+                <h3 class="mb-3 text-lg font-semibold text-white">Role-proof receipts</h3>
+                <p class="mb-4 text-sm text-white/70">
+                    Buyers receive an email and Discord DM with their product details, assigned role, and support ticket link. Nothing gets lost.
+                </p>
+                <a class="btn btn-lg sm:min-w-44" href="/store#responder-essentials">Browse packages</a>
+            </article>
+            <article class="card">
+                <h3 class="mb-3 text-lg font-semibold text-white">Need a custom perk?</h3>
+                <p class="mb-4 text-sm text-white/70">
+                    The commerce desk can auto-grant department badges, business licenses, and whitelist approvals with full logging.
+                </p>
+                <a class="btn btn-lg sm:min-w-44" href="/store#consulting">Request consulting</a>
+            </article>
+        </div>
+    </section>
+
+    <section class="pb-24" id="next-steps">
+        <div class="section-heading">
+            <h2>Ready to plug in?</h2>
+            <p>Pick the tab that fits your next move. Command, recruitment, and commerce are each a click away.</p>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-3">
+            <article class="card">
+                <h3 class="mb-2 text-lg font-semibold text-white">Command Ladder</h3>
+                <p class="mb-4 text-sm text-white/70">Review the full Sonora CAD roster from Founder to Trial Moderator and learn how to escalate.</p>
+                <a class="btn btn-lg sm:min-w-44" href="/chain-of-command">Open Chain Of Command</a>
+            </article>
+            <article class="card">
+                <h3 class="mb-2 text-lg font-semibold text-white">Department Applications</h3>
+                <p class="mb-4 text-sm text-white/70">Submit your LSPD, BCSO, SAST, Fire & EMS, or Dispatch packet with every requirement at a glance.</p>
+                <a class="btn btn-lg sm:min-w-44" href="/applications">Start Applying</a>
+            </article>
+            <article class="card">
+                <h3 class="mb-2 text-lg font-semibold text-white">Support The Server</h3>
+                <p class="mb-4 text-sm text-white/70">Grab supporter perks that instantly sync Discord roles and reinvest in Nightfall City development.</p>
+                <a class="btn btn-lg sm:min-w-44" href="/store">Visit The Store</a>
+            </article>
+        </div>
+    </section>
 </Layout>
